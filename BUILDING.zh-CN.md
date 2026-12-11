@@ -175,6 +175,19 @@ $rootBuild = [IO.File]::ReadAllText($rootBuildFile).Replace('jcenter()', 'mavenC
 
 将两处 `jcenter()` 都改为 `mavenCentral()`，保留 `google()`。本次 JCenter 请求会重定向到 Maven Central，增加了下载等待。
 
+### 本机路径与 Git 提交的关系
+
+`gradle.properties` **已经由 Git 跟踪**，其中仍包含通用的项目设置。此次没有提交的是三项本机路径的修改：`opencvsdk`、`org.gradle.java.home`、`org.gradle.java.installations.paths`。它们在当前工作区指向 `C:/Users/phx10/...`，会被 Gradle 直接读取；提交这些值会让其他电脑也使用本机路径。
+
+原仓库提交中同样存在另一台机器的 OpenCV 和 Linux Java 绝对路径。这是已有的可移植性问题，目前尚未改成环境变量或独立本地配置。因此：
+
+- **当前电脑**：保留这些未提交的路径修改即可构建；`git status` 显示 `M gradle.properties` 是预期状态。不要为了让工作区干净而直接还原它，否则会恢复旧机器的路径。
+- **新克隆、换电脑或还原了该文件后**：必须先执行本节的路径配置，再执行快速重建命令。仅克隆仓库并运行 `assembleDebug` 不足以完成环境配置。
+- **提交范围**：可提交构建手册、通用构建脚本、Maven Central 等共享配置；本次 `C:/Users/phx10/...` 三项路径修改保留在本地。若以后同时修改了该文件的通用设置，应检查差异并分块暂存，避免一并提交本机路径。
+- **`local.properties`**：保存本机 Android SDK 路径，已被 `.gitignore` 忽略，不提交。当前项目没有自动从此文件读取 Java 和 `opencvsdk` 的自定义逻辑，不能直接把三项配置搬进去并期待生效。
+
+将来若实现环境变量或独立本地配置的读取逻辑，应提交那套通用逻辑与示例，并同步更新本手册。本次尚未实施该改造。
+
 检查路径配置后初始化资源子模块：
 
 ```powershell

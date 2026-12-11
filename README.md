@@ -2,6 +2,8 @@
 
 ## CameraFileCopy
 
+Windows APK build guide (中文，含依赖版本与签名验证): [BUILDING.zh-CN.md](BUILDING.zh-CN.md).
+
 This is an android app for receiving data over the camera as a one-way data channel. It does not use any antennas (wifi, bluetooth, nfc, ...) or other tricks. Notably, this means it works just as well in airplane mode.
 
 The app reads animated [cimbar codes](https://github.com/sz3/libcimbar). Nearly all the interesting logic is from libcimbar -- included via a git subtree.
